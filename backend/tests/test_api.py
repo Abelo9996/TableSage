@@ -1,0 +1,188 @@
+"""
+Unit tests for TableSage API
+"""
+import pytest
+from fastapi.testclient import TestClient
+from app.main import app
+import io
+import pandas as pd
+
+
+client = TestClient(app)
+
+
+@pytest.fixture
+def sample_csv():
+    """Create a sample CSV for testing"""
+    data = {
+        'id': [1, 2, 3, 4, 5],
+        'name': ['Alice', 'Bob', 'Charlie', 'David', 'Eve'],
+        'age': [25, 30, 35, 28, 32],
+        'salary': [50000, 60000, 75000, 55000, 65000],
+        'department': ['HR', 'IT', 'IT', 'HR', 'Finance']
+    }
+    df = pd.DataFrame(data)
+    csv_buffer = io.StringIO()
+    df.to_csv(csv_buffer, index=False)
+    csv_buffer.seek(0)
+    return csv_buffer.getvalue().encode()
+
+
+def test_root():
+    """Test root endpoint"""
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "message" in response.json()
+
+
+def test_health_check():
+    """Test health check endpoint"""
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "healthy"
+
+
+def test_upload_csv(sample_csv):
+    """Test CSV upload"""
+    response = client.post(
+        "/upload",
+        files={"file": ("test.csv", sample_csv, "text/csv")}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert "dataset_id" in data
+    assert data["rows"] == 5
+    assert data["columns"] == 5
+    return data["dataset_id"]
+
+
+def test_upload_invalid_file():
+    """Test upload with invalid file type"""
+    response = client.post(
+        "/upload",
+        files={"file": ("test.txt", b"not a csv", "text/plain")}
+    )
+    assert response.status_code == 400
+
+
+def test_profile_endpoint(sample_csv):
+    """Test profiling endpoint"""
+    # First upload
+    upload_response = client.post(
+        "/upload",
+        files={"file": ("test.csv", sample_csv, "text/csv")}
+    )
+    dataset_id = upload_response.json()["dataset_id"]
+    
+    # Then profile
+    response = client.get(f"/profile/{dataset_id}")
+    assert response.status_code == 200
+    data = response.json()
+    assert "summary" in data
+    assert "columns" in data
+    assert len(data["columns"]) == 5
+
+
+def test_cleaning_suggestions(sample_csv):
+    """Test cleaning suggestions endpoint"""
+    # Upload
+    upload_response = client.post(
+        "/upload",
+        files={"file": ("test.csv", sample_csv, "text/csv")}
+    )
+    dataset_id = upload_response.json()["dataset_id"]
+    
+    # Get cleaning suggestions
+    response = client.get(f"/cleaning_suggestions/{dataset_id}")
+    assert response.status_code == 200
+    data = response.json()
+    assert "issues" in data
+    assert "quality_score" in data
+
+
+def test_schema_llm(sample_csv):
+    """Test LLM schema inference endpoint"""
+    # Upload
+    upload_response = client.post(
+        "/upload",
+        files={"file": ("test.csv", sample_csv, "text/csv")}
+    )
+    dataset_id = upload_response.json()["dataset_id"]
+    
+    # Get schema
+    response = client.get(f"/schema_llm/{dataset_id}")
+    assert response.status_code == 200
+    data = response.json()
+    assert "columns" in data
+    assert len(data["columns"]) == 5
+
+
+def test_train_model(sample_csv):
+    """Test model training endpoint"""
+    # Upload
+    upload_response = client.post(
+        "/upload",
+        files={"file": ("test.csv", sample_csv, "text/csv")}
+    )
+    dataset_id = upload_response.json()["dataset_id"]
+    
+    # Train model
+    response = client.post(
+        "/train_model",
+        json={
+            "dataset_id": dataset_id,
+            "target_column": "salary",
+            "model_type": "auto"
+        }
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert "metrics" in data
+    assert "feature_importances" in data
+
+
+def test_chat_endpoint(sample_csv):
+    """Test chat interface endpoint"""
+    # Upload
+    upload_response = client.post(
+        "/upload",
+        files={"file": ("test.csv", sample_csv, "text/csv")}
+    )
+    dataset_id = upload_response.json()["dataset_id"]
+    
+    # Chat
+    response = client.post(
+        "/chat",
+        json={
+            "dataset_id": dataset_id,
+            "question": "How many rows are in the dataset?"
+        }
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert "answer" in data
+
+
+def test_list_datasets(sample_csv):
+    """Test list datasets endpoint"""
+    # Upload a dataset first
+    client.post(
+        "/upload",
+        files={"file": ("test.csv", sample_csv, "text/csv")}
+    )
+    
+    response = client.get("/datasets")
+    assert response.status_code == 200
+    data = response.json()
+    assert "datasets" in data
+    assert "count" in data
+
+
+def test_dataset_not_found():
+    """Test accessing non-existent dataset"""
+    response = client.get("/profile/nonexistent_id")
+    assert response.status_code == 404
+
+
+if __name__ == "__main__":
+    pytest.main([__file__, "-v"])

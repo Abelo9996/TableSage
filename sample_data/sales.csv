@@ -1,0 +1,16 @@
+date,product,category,sales,quantity,region,customer_type
+2024-01-01,Widget A,Electronics,1250.50,5,North,Retail
+2024-01-02,Gadget B,Electronics,890.00,3,South,Wholesale
+2024-01-03,Tool C,Hardware,450.75,12,East,Retail
+2024-01-04,Widget A,Electronics,1100.00,4,West,Retail
+2024-01-05,Device D,Electronics,2100.00,2,North,Corporate
+2024-01-06,Tool C,Hardware,525.25,15,South,Wholesale
+2024-01-07,Gadget B,Electronics,950.00,4,East,Retail
+2024-01-08,Widget A,Electronics,1375.00,6,North,Retail
+2024-01-09,Supply E,Office,320.00,50,West,Corporate
+2024-01-10,Device D,Electronics,2050.00,2,South,Corporate
+2024-01-11,Tool C,Hardware,390.50,10,North,Retail
+2024-01-12,Gadget B,Electronics,880.00,3,East,Wholesale
+2024-01-13,Widget A,Electronics,1225.00,5,West,Retail
+2024-01-14,Supply E,Office,360.00,60,South,Wholesale
+2024-01-15,Device D,Electronics,2200.00,2,North,Corporate

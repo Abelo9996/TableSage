@@ -1,0 +1,21 @@
+id,name,age,department,salary,years_experience,performance_score,city,email
+1,Alice Johnson,28,Engineering,75000,3,4.5,San Francisco,alice.j@company.com
+2,Bob Smith,35,Marketing,65000,8,4.2,New York,bob.smith@company.com
+3,Charlie Brown,42,Engineering,95000,15,4.8,San Francisco,charlie.b@company.com
+4,Diana Prince,31,HR,60000,5,4.3,Austin,diana.p@company.com
+5,Eve Davis,29,Engineering,78000,4,4.6,Seattle,eve.d@company.com
+6,Frank Miller,45,Sales,82000,18,3.9,Chicago,frank.m@company.com
+7,Grace Lee,33,Marketing,68000,7,4.4,New York,grace.l@company.com
+8,Henry Wilson,38,Engineering,88000,12,4.7,San Francisco,henry.w@company.com
+9,Ivy Chen,26,HR,55000,2,4.1,Austin,ivy.c@company.com
+10,Jack Thompson,41,Sales,79000,16,4.0,Chicago,jack.t@company.com
+11,Karen White,30,Engineering,76000,5,4.5,Seattle,karen.w@company.com
+12,Leo Martinez,37,Marketing,70000,10,4.3,New York,leo.m@company.com
+13,Maria Garcia,34,Engineering,85000,9,4.6,San Francisco,maria.g@company.com
+14,Nathan Clark,44,Sales,84000,19,3.8,Chicago,nathan.c@company.com
+15,Olivia Taylor,27,HR,58000,3,4.2,Austin,olivia.t@company.com
+16,Paul Anderson,39,Engineering,90000,13,4.7,Seattle,paul.a@company.com
+17,Quinn Roberts,32,Marketing,67000,6,4.4,New York,quinn.r@company.com
+18,Rachel King,36,Engineering,87000,11,4.8,San Francisco,rachel.k@company.com
+19,Steve Hall,43,Sales,81000,17,4.1,Chicago,steve.h@company.com
+20,Tina Moore,25,HR,52000,1,4.0,Austin,tina.m@company.com
