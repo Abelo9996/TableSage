@@ -4,7 +4,6 @@ import { Database, TrendingUp, AlertCircle } from 'lucide-react';
 import { apiService } from '@/services/api';
 import { SummaryCard } from '@/components/SummaryCard';
 import { TableView } from '@/components/TableView';
-import type { ProfileResponse } from '@/types/api';
 
 export const ProfilePage: React.FC = () => {
   const [datasetId, setDatasetId] = useState<string | null>(null);
@@ -70,7 +69,7 @@ export const ProfilePage: React.FC = () => {
     {
       key: 'mean',
       label: 'Mean',
-      render: (v: number | undefined) => v !== undefined ? v.toFixed(2) : '-',
+      render: (mean?: number | null) => mean?.toFixed(2) ?? '-',
     },
   ];
 

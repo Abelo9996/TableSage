@@ -18,7 +18,7 @@ export interface ColumnStats {
   missing_pct: number;
   unique: number;
   unique_pct: number;
-  mean?: number;
+  mean?: number | null;
   std?: number;
   min?: number;
   q25?: number;
