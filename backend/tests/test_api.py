@@ -199,3 +199,17 @@ def test_dataset_not_found():
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+def test_train_model_missing_target(sample_csv):
+    upload = client.post("/upload", files={"file": ("fixture.csv", sample_csv, "text/csv")})
+    assert upload.status_code == 200
+    response = client.post("/train_model", json={
+        "dataset_id": upload.json()["dataset_id"], "target_column": "absent"
+    })
+    assert response.status_code == 400
+    assert "absent" in response.json()["detail"]
+
+
+def test_header_only_csv():
+    response = client.post("/upload", files={"file": ("empty.csv", b"x,y\n", "text/csv")})
+    assert response.status_code == 400
