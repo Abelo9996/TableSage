@@ -2,18 +2,18 @@
 
 **An AI Data Scientist for CSV Files**
 
-TableSage is an intelligent data analysis platform that automatically profiles, cleans, and builds ML models from CSV files. Upload your data and get instant insights, cleaning recommendations, automated ML models, and conversational data exploration.
+TableSage is an intelligent data analysis platform that profiles data, suggests cleaning steps, and builds ML models from CSV files. Upload your data and get instant insights, cleaning recommendations, automated ML models, and conversational data exploration.
 
 ---
 
 ## Features
 
-✨ **Automatic Data Profiling** - Comprehensive statistics, correlations, and distributions  
-🧹 **Smart Cleaning Suggestions** - Detect missing values, outliers, dtype issues  
-🤖 **LLM Schema Inference** - Semantic understanding of your columns  
-📊 **Automated ML Models** - Classification and regression with performance metrics  
-💬 **Chat Interface** - Ask questions about your data in natural language  
-📈 **Interactive Visualizations** - Charts and plots for deeper insights  
+- ✨ **Automatic Data Profiling** - Comprehensive statistics, correlations, and distributions
+- 🧹 **Smart Cleaning Suggestions** - Detect missing values, outliers, dtype issues
+- 🤖 **Column classification** - Local rules infer meanings from column names and values
+- 📊 **Automated ML Models** - Classification and regression with performance metrics
+- 💬 **Chat Interface** - Ask supported questions about row counts, missing values, and statistics
+- 📈 **Interactive Visualizations** - Charts and plots for deeper insights
 
 ---
 
@@ -23,7 +23,6 @@ TableSage is an intelligent data analysis platform that automatically profiles, 
 - **FastAPI** - Modern, fast web framework
 - **Pandas** - Data manipulation and analysis
 - **scikit-learn** - Machine learning models
-- **SHAP** - Model explainability
 - **Pydantic** - Data validation
 
 ### Frontend
@@ -37,9 +36,7 @@ TableSage is an intelligent data analysis platform that automatically profiles, 
 ## Quick Start
 
 ### Prerequisites
-- Python 3.9+
-- Node.js 16+
-- npm or yarn
+CI uses Python 3.11, Node.js 22, and npm.
 
 ### Backend Setup
 
@@ -55,7 +52,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
 # Run the server
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Backend will be available at: `http://localhost:8000`  
@@ -64,11 +61,11 @@ API Documentation: `http://localhost:8000/docs`
 ### Frontend Setup
 
 ```bash
-# Navigate to frontend directory
+# From the repository root
 cd frontend
 
 # Install dependencies
-npm install
+npm ci
 
 # Start development server
 npm run dev
@@ -77,6 +74,10 @@ npm run dev
 Frontend will be available at: `http://localhost:5173`
 
 ---
+
+## Uploaded data
+
+The backend writes each CSV to `uploads/` under its working directory. The dataset index lives in memory. To remove a CSV while the server is running, call `DELETE /datasets/{dataset_id}`. After a restart, the file stays on disk and its old ID no longer resolves. Remove any unwanted files from the upload directory on the server. Schema inference and chat use local rules.
 
 ## Project Structure
 
@@ -94,7 +95,7 @@ TableSage/
 │   │   └── utils.py             # Helper functions
 │   ├── tests/
 │   │   └── test_api.py
-│   ├── uploads/                 # Temporary CSV storage
+│   ├── uploads/                 # Uploaded CSV files
 │   ├── requirements.txt
 │   └── README.md
 ├── frontend/
@@ -108,7 +109,7 @@ TableSage/
 │   ├── package.json
 │   └── tailwind.config.js
 ├── sample_data/
-│   └── example.csv              # Sample dataset
+│   └── sales.csv                # Sample sales dataset
 └── README.md
 ```
 
@@ -124,7 +125,7 @@ TableSage/
 - `GET /cleaning_suggestions/{dataset_id}` - Get cleaning recommendations
 
 ### Schema & Insights
-- `GET /schema_llm/{dataset_id}` - LLM-inferred column semantics
+- `GET /schema_llm/{dataset_id}` - Rule-based column semantics
 
 ### Machine Learning
 - `POST /train_model` - Train classification or regression models
@@ -167,18 +168,6 @@ TableSage/
 
 # Type-check and build the frontend
 (cd frontend && npm ci && npm run build)
-```
-
-### Code Formatting
-
-```bash
-# Backend
-black app/
-isort app/
-
-# Frontend
-npm run lint
-npm run format
 ```
 
 ---
