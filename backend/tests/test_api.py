@@ -210,6 +210,19 @@ def test_train_model_missing_target(sample_csv):
     assert "absent" in response.json()["detail"]
 
 
-def test_header_only_csv():
-    response = client.post("/upload", files={"file": ("empty.csv", b"x,y\n", "text/csv")})
+@pytest.mark.parametrize(("content", "detail"), [
+    (b"x,y\n", "Uploaded CSV file is empty"),
+    (b"", "CSV file is empty or invalid"),
+    (b'x,y\n"unfinished', "Failed to parse CSV file"),
+    (b"name\nCaf\xe9\n", "CSV file must be UTF-8 encoded"),
+])
+def test_rejected_upload_is_not_stored(content, detail, tmp_path, monkeypatch):
+    monkeypatch.setattr("app.utils.UPLOAD_DIR", tmp_path)
+    datasets_before = client.get("/datasets").json()
+
+    response = client.post("/upload", files={"file": ("readings.csv", content, "text/csv")})
+
     assert response.status_code == 400
+    assert response.json()["detail"] == detail
+    assert list(tmp_path.iterdir()) == []
+    assert client.get("/datasets").json() == datasets_before
