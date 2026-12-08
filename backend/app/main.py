@@ -2,6 +2,8 @@
 TableSage FastAPI Backend
 Main application with all API endpoints
 """
+from io import BytesIO
+
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -74,21 +76,17 @@ async def upload_csv(file: UploadFile = File(...)):
         )
     
     try:
-        # Read file content
         content = await file.read()
-        
-        # Save file and get dataset ID
-        file_path, dataset_id = save_uploaded_file(content, file.filename)
-        
-        # Load and validate CSV
-        df = pd.read_csv(file_path)
-        
+        df = pd.read_csv(BytesIO(content))
+
         if df.empty:
             raise HTTPException(
                 status_code=400,
                 detail="Uploaded CSV file is empty"
             )
         
+        file_path, dataset_id = save_uploaded_file(content, file.filename)
+
         # Store metadata
         metadata = {
             "dataset_id": dataset_id,
@@ -116,6 +114,8 @@ async def upload_csv(file: UploadFile = File(...)):
         raise
     except pd.errors.EmptyDataError:
         raise HTTPException(status_code=400, detail="CSV file is empty or invalid")
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="CSV file must be UTF-8 encoded")
     except pd.errors.ParserError:
         raise HTTPException(status_code=400, detail="Failed to parse CSV file")
     except Exception as e:

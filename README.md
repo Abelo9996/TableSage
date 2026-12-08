@@ -77,7 +77,7 @@ Frontend will be available at: `http://localhost:5173`
 
 ## Uploaded data
 
-The backend writes each CSV to `uploads/` under its working directory. The dataset index lives in memory. To remove a CSV while the server is running, call `DELETE /datasets/{dataset_id}`. After a restart, the file stays on disk and its old ID no longer resolves. Remove any unwanted files from the upload directory on the server. Schema inference and chat use local rules.
+The backend validates each UTF-8 CSV before saving accepted uploads to `uploads/` under its working directory. The dataset index lives in memory. To remove a CSV while the server is running, call `DELETE /datasets/{dataset_id}`. After a restart, the file stays on disk and its old ID no longer resolves. Remove any unwanted files from the upload directory on the server. Schema inference and chat use local rules.
 
 ## Project Structure
 
