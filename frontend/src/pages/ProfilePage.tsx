@@ -142,15 +142,16 @@ export const ProfilePage: React.FC = () => {
                       <td className="p-2 border font-medium">{row}</td>
                       {profile.numeric_columns.slice(0, 8).map((col) => {
                         const value = profile.correlations![row][col];
+                        const magnitude = value === null ? 0 : Math.abs(value);
                         const bgColor =
-                          Math.abs(value) > 0.7
+                          magnitude > 0.7
                             ? 'bg-primary-100'
-                            : Math.abs(value) > 0.3
+                            : magnitude > 0.3
                             ? 'bg-blue-50'
                             : '';
                         return (
                           <td key={col} className={`p-2 border text-center ${bgColor}`}>
-                            {value.toFixed(2)}
+                            {value?.toFixed(2) ?? 'N/A'}
                           </td>
                         );
                       })}

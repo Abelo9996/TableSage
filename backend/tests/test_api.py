@@ -84,6 +84,19 @@ def test_profile_endpoint(sample_csv):
     assert len(data["columns"]) == 5
 
 
+@pytest.mark.parametrize(("csv_data", "expected"), [
+    ("a,b,c\n1,2,4\n2,4,4\n3,6,4\n", {"a": 1.0, "b": 1.0, "c": None}),
+    ("a,b\n1,2\n", {"a": None, "b": None}),
+    ("a,b\n1,\n2,\n,3\n,4\n", {"a": 1.0, "b": None}),
+])
+def test_profile_with_undefined_correlations(csv_data, expected):
+    upload = client.post("/upload", files={"file": ("sample.csv", csv_data, "text/csv")})
+    upload.raise_for_status()
+    response = client.get(f"/profile/{upload.json()['dataset_id']}")
+    response.raise_for_status()
+    assert response.json()["correlations"]["a"] == expected
+
+
 def test_cleaning_suggestions(sample_csv):
     """Test cleaning suggestions endpoint"""
     # Upload

@@ -52,7 +52,7 @@ def compute_column_stats(df: pd.DataFrame, col_name: str) -> ColumnStats:
     return ColumnStats(**stats)
 
 
-def compute_correlations(df: pd.DataFrame) -> Optional[Dict[str, Dict[str, float]]]:
+def compute_correlations(df: pd.DataFrame) -> Optional[Dict[str, Dict[str, Optional[float]]]]:
     """
     Compute correlation matrix for numeric columns
     """
