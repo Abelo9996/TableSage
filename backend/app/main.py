@@ -112,6 +112,8 @@ async def upload_csv(file: UploadFile = File(...)):
             message="File uploaded successfully"
         )
     
+    except HTTPException:
+        raise
     except pd.errors.EmptyDataError:
         raise HTTPException(status_code=400, detail="CSV file is empty or invalid")
     except pd.errors.ParserError:
@@ -218,6 +220,8 @@ async def train_ml_model(request: TrainModelRequest):
         
         return result
     
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
