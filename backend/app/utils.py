@@ -97,6 +97,8 @@ def safe_json_convert(obj: Any) -> Any:
     """Convert numpy/pandas types to JSON-serializable types"""
     import numpy as np
     
+    if isinstance(obj, (float, np.floating)) and not np.isfinite(obj):
+        return None
     if isinstance(obj, (np.integer, np.floating)):
         return float(obj)
     elif isinstance(obj, np.ndarray):

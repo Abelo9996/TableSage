@@ -41,7 +41,7 @@ export interface ProfileResponse {
     memory_size_bytes: number;
   };
   columns: ColumnStats[];
-  correlations?: Record<string, Record<string, number>>;
+  correlations?: Record<string, Record<string, number | null>> | null;
   numeric_columns: string[];
   categorical_columns: string[];
 }

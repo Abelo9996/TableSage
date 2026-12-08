@@ -45,7 +45,7 @@ class ProfileResponse(BaseModel):
     dataset_id: str
     summary: Dict[str, Any]
     columns: List[ColumnStats]
-    correlations: Optional[Dict[str, Dict[str, float]]] = None
+    correlations: Optional[Dict[str, Dict[str, Optional[float]]]] = None
     numeric_columns: List[str]
     categorical_columns: List[str]
 
