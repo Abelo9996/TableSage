@@ -16,7 +16,7 @@ pip install -r requirements.txt
 ## Running the Server
 
 ```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 API will be available at: http://localhost:8000
@@ -37,16 +37,18 @@ backend/
 │   └── llm.py           # LLM integration (placeholder)
 ├── tests/
 │   └── test_api.py      # API tests
-├── uploads/             # Temporary CSV storage
+├── uploads/             # Uploaded CSV files
 └── requirements.txt
 ```
+
+Uploaded files remain on disk after a restart. See [uploaded data and deletion](../README.md#uploaded-data).
 
 ## API Endpoints
 
 - `POST /upload` - Upload CSV file
 - `GET /profile/{dataset_id}` - Get profiling results
 - `GET /cleaning_suggestions/{dataset_id}` - Get cleaning suggestions
-- `GET /schema_llm/{dataset_id}` - Get LLM schema inference
+- `GET /schema_llm/{dataset_id}` - Get locally inferred column semantics
 - `POST /train_model` - Train ML model
 - `POST /chat` - Chat interface
 - `GET /datasets` - List all datasets
