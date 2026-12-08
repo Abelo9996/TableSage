@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Upload, FileSpreadsheet } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import { apiService } from '@/services/api';
 import type { UploadResponse } from '@/types/api';
 
