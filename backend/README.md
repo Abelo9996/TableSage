@@ -55,5 +55,6 @@ backend/
 ## Testing
 
 ```bash
-pytest tests/ -v
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/ -v
 ```

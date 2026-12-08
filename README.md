@@ -163,12 +163,10 @@ TableSage/
 
 ```bash
 # Backend tests
-cd backend
-pytest tests/
+(cd backend && python -m pip install -r requirements-dev.txt && python -m pytest tests/)
 
-# Frontend tests
-cd frontend
-npm test
+# Type-check and build the frontend
+(cd frontend && npm ci && npm run build)
 ```
 
 ### Code Formatting

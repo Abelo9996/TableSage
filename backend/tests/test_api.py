@@ -1,6 +1,8 @@
 """
 Unit tests for TableSage API
 """
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
@@ -53,7 +55,6 @@ def test_upload_csv(sample_csv):
     assert "dataset_id" in data
     assert data["rows"] == 5
     assert data["columns"] == 5
-    return data["dataset_id"]
 
 
 def test_upload_invalid_file():
@@ -117,13 +118,14 @@ def test_schema_llm(sample_csv):
     assert len(data["columns"]) == 5
 
 
-def test_train_model(sample_csv):
-    """Test model training endpoint"""
-    # Upload
+def test_train_model():
+    """Train a regression model using the bundled employee dataset."""
+    csv_path = Path(__file__).resolve().parents[2] / "sample_data" / "employees.csv"
     upload_response = client.post(
         "/upload",
-        files={"file": ("test.csv", sample_csv, "text/csv")}
+        files={"file": (csv_path.name, csv_path.read_bytes(), "text/csv")},
     )
+    assert upload_response.status_code == 200
     dataset_id = upload_response.json()["dataset_id"]
     
     # Train model
@@ -139,6 +141,17 @@ def test_train_model(sample_csv):
     data = response.json()
     assert "metrics" in data
     assert "feature_importances" in data
+
+
+def test_train_model_rejects_small_datasets(sample_csv):
+    upload = client.post("/upload", files={"file": ("small.csv", sample_csv, "text/csv")})
+    assert upload.status_code == 200
+    response = client.post(
+        "/train_model",
+        json={"dataset_id": upload.json()["dataset_id"], "target_column": "salary"},
+    )
+    assert response.status_code == 400
+    assert "at least 10 rows" in response.json()["detail"]
 
 
 def test_chat_endpoint(sample_csv):
