@@ -1,8 +1,6 @@
 # TableSage 🧙‍♂️
 
-**An AI Data Scientist for CSV Files**
-
-TableSage is an intelligent data analysis platform that profiles data, suggests cleaning steps, and builds ML models from CSV files. Upload your data and get instant insights, cleaning recommendations, automated ML models, and conversational data exploration.
+**What’s hiding in your CSV?** Drop in a table to see which columns have gaps, explore how values are distributed, and try a first model. Start with the sales sample below.
 
 ## Try the sales sample
 
