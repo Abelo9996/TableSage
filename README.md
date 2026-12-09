@@ -4,6 +4,16 @@
 
 TableSage is an intelligent data analysis platform that profiles data, suggests cleaning steps, and builds ML models from CSV files. Upload your data and get instant insights, cleaning recommendations, automated ML models, and conversational data exploration.
 
+## Try the sales sample
+
+Follow the [local setup](#quick-start), open the app, and upload the included [sales.csv](sample_data/sales.csv). The app opens the profile automatically. Compare its summary with the bundled file.
+
+| Total Rows | Total Columns | Missing Cells | Duplicate Rows |
+| ---: | ---: | ---: | ---: |
+| 15 | 7 | 0 | 0 |
+
+In the column table, find `region`. Its **Unique** count is 4 across the 15 sales.
+
 ---
 
 ## Features
