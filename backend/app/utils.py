@@ -43,6 +43,15 @@ def load_dataset(dataset_id: str) -> pd.DataFrame:
     return pd.read_csv(file_path)
 
 
+def count_csv_duplicates(dataset_id: str) -> int:
+    """Count repeated CSV records before numeric and missing-value inference."""
+    metadata = get_dataset_metadata(dataset_id)
+    if "duplicate_rows" not in metadata:
+        fields = pd.read_csv(metadata["file_path"], dtype=str, na_filter=False)
+        metadata["duplicate_rows"] = int(fields.duplicated().sum())
+    return metadata["duplicate_rows"]
+
+
 def store_dataset_metadata(dataset_id: str, metadata: Dict[str, Any]):
     """Store dataset metadata"""
     DATASETS[dataset_id] = metadata

@@ -97,6 +97,28 @@ def test_profile_with_undefined_correlations(csv_data, expected):
     assert response.json()["correlations"]["a"] == expected
 
 
+@pytest.mark.parametrize("ids, expected", [
+    (["001", "1"], 0),
+    (["001", "1", "001"], 1),
+    (["NA", "", "NA"], 1),
+])
+def test_duplicate_counts_use_original_csv_fields(ids, expected):
+    csv_data = "id,label\n" + "".join(f"{value},A\n" for value in ids)
+    upload = client.post("/upload", files={"file": ("ids.csv", csv_data, "text/csv")})
+    upload.raise_for_status()
+    dataset_id = upload.json()["dataset_id"]
+
+    profile = client.get(f"/profile/{dataset_id}")
+    profile.raise_for_status()
+    assert profile.json()["summary"]["duplicate_rows"] == expected
+
+    cleaning = client.get(f"/cleaning_suggestions/{dataset_id}")
+    cleaning.raise_for_status()
+    counts = [issue["affected_rows"] for issue in cleaning.json()["issues"]
+              if issue["issue_type"] == "duplicate_rows"]
+    assert counts == ([expected] if expected else [])
+
+
 def test_cleaning_suggestions(sample_csv):
     """Test cleaning suggestions endpoint"""
     # Upload

@@ -17,7 +17,7 @@ from app.schemas import (
 )
 from app.utils import (
     save_uploaded_file, load_dataset, store_dataset_metadata,
-    get_dataset_metadata
+    get_dataset_metadata, count_csv_duplicates
 )
 from app.eda import generate_profile
 from app.cleaning import generate_cleaning_suggestions
@@ -135,7 +135,7 @@ async def get_profile(dataset_id: str):
     """
     try:
         df = load_dataset(dataset_id)
-        profile = generate_profile(dataset_id, df)
+        profile = generate_profile(dataset_id, df, duplicate_rows=count_csv_duplicates(dataset_id))
         return profile
     
     except ValueError as e:
@@ -157,7 +157,7 @@ async def get_cleaning_suggestions(dataset_id: str):
     """
     try:
         df = load_dataset(dataset_id)
-        suggestions = generate_cleaning_suggestions(dataset_id, df)
+        suggestions = generate_cleaning_suggestions(dataset_id, df, duplicate_rows=count_csv_duplicates(dataset_id))
         return suggestions
     
     except ValueError as e:
