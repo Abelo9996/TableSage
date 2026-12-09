@@ -10,7 +10,7 @@ Follow the [local setup](#quick-start), open the app, and upload the included [s
 | ---: | ---: | ---: | ---: |
 | 15 | 7 | 0 | 0 |
 
-In the column table, find `region`. Its **Unique** count is 4 across the 15 sales.
+In the column table, find `region`. Its **Unique** count is 4 across the 15 sales. Under **Numeric distribution**, select `sales`. The median is 950 and the middle half spans 488 to 1312.75.
 
 ---
 

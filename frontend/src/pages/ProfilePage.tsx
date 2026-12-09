@@ -8,6 +8,8 @@ import { TableView } from '@/components/TableView';
 export const ProfilePage: React.FC = () => {
   const [datasetId, setDatasetId] = useState<string | null>(null);
 
+  const [selectedColumn, setSelectedColumn] = useState('');
+
   useEffect(() => {
     const id = sessionStorage.getItem('currentDatasetId');
     if (id) setDatasetId(id);
@@ -54,6 +56,18 @@ export const ProfilePage: React.FC = () => {
   }
 
   if (!profile) return null;
+
+  const numericName = profile.numeric_columns.includes(selectedColumn)
+    ? selectedColumn
+    : profile.numeric_columns[0];
+  const numeric = profile.columns.find(column => column.name === numericName);
+  const quantiles = [
+    ['Minimum', numeric?.min],
+    ['25th percentile', numeric?.q25],
+    ['Median', numeric?.median],
+    ['75th percentile', numeric?.q75],
+    ['Maximum', numeric?.max],
+  ] as const;
 
   const columns = [
     { key: 'name', label: 'Column' },
@@ -114,6 +128,36 @@ export const ProfilePage: React.FC = () => {
           </h2>
           <TableView data={profile.columns} columns={columns} />
         </div>
+
+        {numeric && (
+          <section className="card mb-8" aria-labelledby="numeric-heading">
+            <h2 id="numeric-heading" className="text-xl font-semibold mb-4 text-gray-900">
+              Numeric distribution
+            </h2>
+            <label htmlFor="numeric-column" className="block font-medium">Column</label>
+            <select
+              id="numeric-column"
+              value={numeric.name}
+              onChange={event => setSelectedColumn(event.target.value)}
+              className="mt-1 mb-3 max-w-full rounded border border-gray-400 p-2"
+            >
+              {profile.numeric_columns.map(name => <option key={name}>{name}</option>)}
+            </select>
+            <p className="text-sm text-gray-600">
+              {(numeric.count - numeric.missing).toLocaleString()} observed · {numeric.missing.toLocaleString()} missing
+            </p>
+            {numeric.count > numeric.missing && (
+              <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                {quantiles.map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-sm text-gray-600">{label}</dt>
+                    <dd className="font-medium tabular-nums break-words">{value ?? 'Unavailable'}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
+        )}
 
         {/* Correlations */}
         {profile.correlations && profile.numeric_columns.length >= 2 && (
