@@ -73,7 +73,7 @@ def compute_correlations(df: pd.DataFrame) -> Optional[Dict[str, Dict[str, Optio
     return correlations
 
 
-def generate_profile(dataset_id: str, df: pd.DataFrame) -> ProfileResponse:
+def generate_profile(dataset_id: str, df: pd.DataFrame, *, duplicate_rows: Optional[int] = None) -> ProfileResponse:
     """
     Generate comprehensive profiling report for the dataset
     
@@ -90,7 +90,7 @@ def generate_profile(dataset_id: str, df: pd.DataFrame) -> ProfileResponse:
         "total_columns": len(df.columns),
         "total_cells": len(df) * len(df.columns),
         "missing_cells": int(df.isna().sum().sum()),
-        "duplicate_rows": int(df.duplicated().sum()),
+        "duplicate_rows": int(df.duplicated().sum()) if duplicate_rows is None else duplicate_rows,
         "memory_size_bytes": int(df.memory_usage(deep=True).sum()),
     }
     

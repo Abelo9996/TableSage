@@ -4,7 +4,7 @@ Detects data quality issues and provides recommendations
 """
 import pandas as pd
 import numpy as np
-from typing import List
+from typing import List, Optional
 from app.schemas import CleaningIssue, CleaningResponse
 from app.utils import is_numeric_dtype, is_categorical_dtype
 
@@ -176,12 +176,12 @@ def detect_dtype_issues(df: pd.DataFrame) -> List[CleaningIssue]:
     return issues
 
 
-def detect_duplicates(df: pd.DataFrame) -> List[CleaningIssue]:
+def detect_duplicates(df: pd.DataFrame, duplicate_rows: Optional[int] = None) -> List[CleaningIssue]:
     """
     Detect duplicate rows
     """
     issues = []
-    duplicates = df.duplicated().sum()
+    duplicates = df.duplicated().sum() if duplicate_rows is None else duplicate_rows
     
     if duplicates > 0:
         dup_pct = duplicates / len(df) * 100
@@ -199,7 +199,7 @@ def detect_duplicates(df: pd.DataFrame) -> List[CleaningIssue]:
             severity=severity,
             description=f"{duplicates} duplicate rows found ({dup_pct:.1f}%)",
             affected_rows=int(duplicates),
-            suggestion="Remove duplicates: df.drop_duplicates()"
+            suggestion="Review rows with identical field values in the original CSV before removing repeated records."
         ))
     
     return issues
@@ -230,7 +230,7 @@ def calculate_quality_score(issues: List[CleaningIssue], total_rows: int, total_
     return max(0.0, 100.0 - penalty)
 
 
-def generate_cleaning_suggestions(dataset_id: str, df: pd.DataFrame) -> CleaningResponse:
+def generate_cleaning_suggestions(dataset_id: str, df: pd.DataFrame, *, duplicate_rows: Optional[int] = None) -> CleaningResponse:
     """
     Generate comprehensive data cleaning suggestions
     
@@ -248,7 +248,7 @@ def generate_cleaning_suggestions(dataset_id: str, df: pd.DataFrame) -> Cleaning
     all_issues.extend(detect_outliers(df))
     all_issues.extend(detect_categorical_imbalance(df))
     all_issues.extend(detect_dtype_issues(df))
-    all_issues.extend(detect_duplicates(df))
+    all_issues.extend(detect_duplicates(df, duplicate_rows))
     
     # Sort by severity (high -> medium -> low)
     severity_order = {"high": 0, "medium": 1, "low": 2}
