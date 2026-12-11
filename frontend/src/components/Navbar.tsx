@@ -18,7 +18,7 @@ export const Navbar: React.FC = () => {
   return (
     <nav className="bg-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex flex-col items-start gap-2 py-3 md:flex-row md:items-center md:justify-between md:min-h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
               <div className="text-2xl">🧙‍♂️</div>
@@ -26,13 +26,14 @@ export const Navbar: React.FC = () => {
             </Link>
           </div>
 
-          <div className="flex space-x-4">
+          <div className="flex flex-wrap gap-1 lg:gap-3">
             {navItems.map(({ path, label, icon: Icon }) => {
               const isActive = location.pathname === path;
               return (
                 <Link
                   key={path}
                   to={path}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`flex items-center space-x-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-primary-100 text-primary-700'

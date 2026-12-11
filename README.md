@@ -2,15 +2,11 @@
 
 CSV exploration app for Python and React. Profile missing values, inspect column distributions and train a first model from your table.
 
-## Inspect a CSV
+![Palmer Penguins profile showing sample size, missing cells and the five-number body mass summary](docs/penguins-profile.png)
 
-Follow the [local setup](#quick-start), open the app, and upload the included [sales.csv](sample_data/sales.csv). The app opens the profile automatically. Compare its summary with the bundled file.
+Upload the [Palmer Penguins CSV](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv) and select `body_mass_g`. Of 344 penguins, 342 have recorded body mass. Their median is 4,050 g. The shaded interval spans the middle half of observations, from 3,550 to 4,750 g.
 
-| Total Rows | Total Columns | Missing Cells | Duplicate Rows |
-| ---: | ---: | ---: | ---: |
-| 15 | 7 | 0 | 0 |
-
-In the column table, find `region`. Its **Unique** count is 4 across the 15 sales. Under **Numeric distribution**, select `sales`. The median is 950 and the middle half spans 488 to 1312.75.
+[Run TableSage locally](#quick-start) · [Dataset and attribution](https://allisonhorst.github.io/palmerpenguins/)
 
 ---
 
@@ -211,7 +207,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
-MIT License - see LICENSE file for details
+The project license is awaiting a maintainer decision. [License discussion](https://github.com/Abelo9996/TableSage/issues/8).
 
 ---
 
