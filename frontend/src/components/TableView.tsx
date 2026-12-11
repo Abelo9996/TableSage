@@ -11,6 +11,7 @@ interface TableViewProps {
   columns: Column[];
   className?: string;
   scrollLabel?: string;
+  stickyRowHeaders?: boolean;
 }
 
 export const TableView: React.FC<TableViewProps> = ({
@@ -18,6 +19,7 @@ export const TableView: React.FC<TableViewProps> = ({
   columns,
   className = '',
   scrollLabel,
+  stickyRowHeaders = false,
 }) => {
   if (data.length === 0) {
     return (
@@ -37,10 +39,11 @@ export const TableView: React.FC<TableViewProps> = ({
       <table className="min-w-full divide-y divide-gray-200">
         <thead className="bg-gray-50">
           <tr>
-            {columns.map((column) => (
+            {columns.map((column, index) => (
               <th
                 key={column.key}
-                className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                scope="col"
+                className={`px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider ${stickyRowHeaders && index === 0 ? 'sticky left-0 bg-gray-50' : ''}`}
               >
                 {column.label}
               </th>
@@ -50,16 +53,23 @@ export const TableView: React.FC<TableViewProps> = ({
         <tbody className="bg-white divide-y divide-gray-200">
           {data.map((row, rowIndex) => (
             <tr key={rowIndex} className="hover:bg-gray-50">
-              {columns.map((column) => (
-                <td
-                  key={`${rowIndex}-${column.key}`}
-                  className="px-6 py-4 whitespace-nowrap text-sm text-gray-900"
-                >
-                  {column.render
-                    ? column.render(row[column.key], row)
-                    : row[column.key]}
-                </td>
-              ))}
+              {columns.map((column, index) => {
+                const rowHeader = stickyRowHeaders && index === 0;
+                const Cell = rowHeader ? 'th' : 'td';
+                return (
+                  <Cell
+                    key={`${rowIndex}-${column.key}`}
+                    scope={rowHeader ? 'row' : undefined}
+                    className={`px-6 py-4 text-sm text-gray-900 ${rowHeader
+                      ? 'sticky left-0 bg-white text-left font-medium min-w-24 max-w-40 break-words'
+                      : 'whitespace-nowrap'}`}
+                  >
+                    {column.render
+                      ? column.render(row[column.key], row)
+                      : row[column.key]}
+                  </Cell>
+                );
+              })}
             </tr>
           ))}
         </tbody>
