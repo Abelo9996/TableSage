@@ -148,12 +148,24 @@ export const ProfilePage: React.FC = () => {
               {(numeric.count - numeric.missing).toLocaleString()} observed · {numeric.missing.toLocaleString()} missing
             </p>
             {min != null && q25 != null && median != null && q75 != null && max != null && (
-              <div aria-hidden="true" className="relative mx-1 my-5 h-8">
-                {hasRange && <div className="absolute inset-x-0 top-1/2 border-t-2 border-slate-400" />}
-                <div className="absolute inset-y-1 rounded-sm border border-teal-700 bg-teal-200"
-                     style={{ left: position(q25) + '%', width: (position(q75) - position(q25)) + '%' }} />
-                <div className="absolute inset-y-0 w-1 -translate-x-1/2 bg-slate-900"
-                     style={{ left: position(median) + '%' }} />
+              <div>
+                <div aria-hidden="true" className="relative mx-1 my-3 h-8">
+                  {hasRange && <div className="absolute inset-x-0 top-1/2 border-t-2 border-slate-400" />}
+                  <div className="absolute inset-y-1 rounded-sm border border-teal-700 bg-teal-200"
+                       style={{ left: position(q25) + '%', width: (position(q75) - position(q25)) + '%' }} />
+                  <div className="absolute inset-y-0 w-1 -translate-x-1/2 bg-slate-900"
+                       style={{ left: position(median) + '%' }} />
+                </div>
+                <p className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-700">
+                  <span className="inline-flex items-center gap-2">
+                    <span aria-hidden="true" className="h-3 w-5 rounded-sm border border-teal-700 bg-teal-200" />
+                    Middle 50% of observations
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span aria-hidden="true" className="h-3 w-1 bg-slate-900" />
+                    Median
+                  </span>
+                </p>
               </div>
             )}
             {numeric.count > numeric.missing && (

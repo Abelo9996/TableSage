@@ -2,7 +2,10 @@
 
 CSV exploration app for Python and React. Profile missing values, inspect column distributions and train a first model from your table.
 
-![Palmer Penguins profile showing sample size, missing cells and the five-number body mass summary](docs/penguins-profile.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/penguins-profile.png">
+  <img src="docs/workflow.gif" alt="The Palmer Penguins profile switches from bill length to flipper length and body mass. Body mass has a median of 4,050 g." width="880">
+</picture>
 
 Upload the [Palmer Penguins CSV](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv) and select `body_mass_g`. Of 344 penguins, 342 have recorded body mass. Their median is 4,050 g. The shaded interval spans the middle half of observations, from 3,550 to 4,750 g.
 
