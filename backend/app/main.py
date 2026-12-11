@@ -69,7 +69,7 @@ async def upload_csv(file: UploadFile = File(...)):
         UploadResponse with dataset ID and basic information
     """
     # Validate file type
-    if not file.filename.endswith('.csv'):
+    if not (file.filename or '').lower().endswith('.csv'):
         raise HTTPException(
             status_code=400,
             detail="Only CSV files are supported"
