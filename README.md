@@ -1,8 +1,8 @@
-# TableSage 🧙‍♂️
+# TableSage
 
-**What’s hiding in your CSV?** Drop in a table to see which columns have gaps, explore how values are distributed, and try a first model. Start with the sales sample below.
+CSV exploration app for Python and React. Profile missing values, inspect column distributions and train a first model from your table.
 
-## Try the sales sample
+## Inspect a CSV
 
 Follow the [local setup](#quick-start), open the app, and upload the included [sales.csv](sample_data/sales.csv). The app opens the profile automatically. Compare its summary with the bundled file.
 
@@ -16,12 +16,12 @@ In the column table, find `region`. Its **Unique** count is 4 across the 15 sale
 
 ## Features
 
-- ✨ **Automatic Data Profiling** - Comprehensive statistics, correlations, and distributions
-- 🧹 **Smart Cleaning Suggestions** - Detect missing values, outliers, dtype issues
-- 🤖 **Column classification** - Local rules infer meanings from column names and values
-- 📊 **Automated ML Models** - Classification and regression with performance metrics
-- 💬 **Chat Interface** - Ask supported questions about row counts, missing values, and statistics
-- 📈 **Interactive Visualizations** - Charts and plots for deeper insights
+- **Automatic Data Profiling** - Comprehensive statistics, correlations, and distributions
+- **Smart Cleaning Suggestions** - Detect missing values, outliers, dtype issues
+- **Column classification** - Local rules infer meanings from column names and values
+- **Automated ML Models** - Classification and regression with performance metrics
+- **Chat Interface** - Ask supported questions about row counts, missing values, and statistics
+- **Interactive Visualizations** - Charts and plots for deeper insights
 
 ---
 

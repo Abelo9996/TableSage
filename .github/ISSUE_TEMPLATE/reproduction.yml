@@ -1,0 +1,17 @@
+name: "Report a table profile discrepancy"
+description: "Share a small public CSV or column sample and the expected versus displayed statistic."
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Input and steps
+      description: "Share a small public CSV or column sample and the expected versus displayed statistic."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed result
+      description: Include the project version or commit you used.
+    validations:
+      required: true
