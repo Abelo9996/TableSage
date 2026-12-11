@@ -76,13 +76,13 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
           type="file"
           accept=".csv"
           onChange={handleChange}
-          className="hidden"
+          className="peer sr-only"
           id="file-upload"
           disabled={uploading}
         />
         <label
           htmlFor="file-upload"
-          className="cursor-pointer flex flex-col items-center"
+          className="cursor-pointer flex flex-col items-center rounded-md peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-8 peer-focus-visible:outline-primary-600"
         >
           {uploading ? (
             <>
@@ -104,7 +104,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
       </div>
 
       {error && (
-        <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+        <div role="alert" className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg">
           <p className="text-red-700">{error}</p>
         </div>
       )}
