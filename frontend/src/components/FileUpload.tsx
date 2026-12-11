@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import { apiService } from '@/services/api';
 import type { UploadResponse } from '@/types/api';
@@ -11,13 +11,16 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
+  const uploadInProgress = useRef(false);
 
-  const handleFile = async (file: File) => {
+  const handleFile = useCallback(async (file: File) => {
+    if (uploadInProgress.current) return;
     if (!file.name.toLowerCase().endsWith('.csv')) {
       setError('Please upload a CSV file');
       return;
     }
 
+    uploadInProgress.current = true;
     setUploading(true);
     setError(null);
 
@@ -27,9 +30,10 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Upload failed. Please try again.');
     } finally {
+      uploadInProgress.current = false;
       setUploading(false);
     }
-  };
+  }, [onUploadSuccess]);
 
   const handleDrag = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -48,15 +52,14 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onUploadSuccess }) => {
 
     const files = e.dataTransfer.files;
     if (files && files[0]) {
-      handleFile(files[0]);
+      void handleFile(files[0]);
     }
-  }, []);
+  }, [handleFile]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (files && files[0]) {
-      handleFile(files[0]);
-    }
+    const file = e.currentTarget.files?.[0];
+    e.currentTarget.value = '';
+    if (file) void handleFile(file);
   };
 
   return (
