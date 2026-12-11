@@ -200,8 +200,8 @@ export const ProfilePage: React.FC = () => {
                 ? `Showing the first ${correlationColumns.length} of ${profile.numeric_columns.length} numeric columns`
                 : `Showing correlations for ${correlationColumns.length} numeric columns`}
             </p>
-            <p id="correlation-scroll-help" className="sr-only">
-              Use Left and Right Arrow to scroll a wide matrix when this region has focus.
+            <p id="correlation-scroll-help" className="text-sm text-gray-600 mb-2">
+              Scroll sideways to see more columns. When the table is focused, use Left and Right Arrow.
             </p>
             <div className="overflow-x-auto rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
                  role="region" aria-label="Scrollable correlation table"
@@ -209,7 +209,7 @@ export const ProfilePage: React.FC = () => {
               <table className="min-w-full text-sm" aria-labelledby="correlation-heading">
                 <thead>
                   <tr>
-                    <th className="p-2 border"></th>
+                    <th scope="col" className="sticky left-0 p-2 border bg-white">Column</th>
                     {correlationColumns.map((col) => (
                       <th key={col} scope="col" className="p-2 border font-medium">
                         {col}
@@ -220,7 +220,7 @@ export const ProfilePage: React.FC = () => {
                 <tbody>
                   {correlationColumns.map((row) => (
                     <tr key={row}>
-                      <th scope="row" className="p-2 border font-medium text-left">{row}</th>
+                      <th scope="row" className="sticky left-0 p-2 border bg-white font-medium text-left">{row}</th>
                       {correlationColumns.map((col) => {
                         const value = profile.correlations![row][col];
                         const magnitude = value === null ? 0 : Math.abs(value);
