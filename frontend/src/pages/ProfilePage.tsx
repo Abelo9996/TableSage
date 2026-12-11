@@ -101,7 +101,7 @@ export const ProfilePage: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Dataset Profile</h1>
-          <p className="text-gray-600">
+          <p className="text-gray-600 [overflow-wrap:anywhere]">
             {sessionStorage.getItem('currentFilename')}
           </p>
         </div>
@@ -211,7 +211,7 @@ export const ProfilePage: React.FC = () => {
                   <tr>
                     <th scope="col" className="sticky left-0 p-2 border bg-white">Column</th>
                     {correlationColumns.map((col) => (
-                      <th key={col} scope="col" className="p-2 border font-medium">
+                      <th key={col} scope="col" className="min-w-24 max-w-32 p-2 border font-medium [overflow-wrap:anywhere]">
                         {col}
                       </th>
                     ))}
@@ -220,7 +220,7 @@ export const ProfilePage: React.FC = () => {
                 <tbody>
                   {correlationColumns.map((row) => (
                     <tr key={row}>
-                      <th scope="row" className="sticky left-0 p-2 border bg-white font-medium text-left">{row}</th>
+                      <th scope="row" className="sticky left-0 max-w-32 p-2 border bg-white font-medium text-left [overflow-wrap:anywhere]">{row}</th>
                       {correlationColumns.map((col) => {
                         const value = profile.correlations![row][col];
                         const magnitude = value === null ? 0 : Math.abs(value);

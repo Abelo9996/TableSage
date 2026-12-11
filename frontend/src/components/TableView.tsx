@@ -61,7 +61,7 @@ export const TableView: React.FC<TableViewProps> = ({
                     key={`${rowIndex}-${column.key}`}
                     scope={rowHeader ? 'row' : undefined}
                     className={`px-6 py-4 text-sm text-gray-900 ${rowHeader
-                      ? 'sticky left-0 bg-white text-left font-medium min-w-24 max-w-40 break-words'
+                      ? 'sticky left-0 bg-white text-left font-medium min-w-24 max-w-40 [overflow-wrap:anywhere]'
                       : 'whitespace-nowrap'}`}
                   >
                     {column.render
