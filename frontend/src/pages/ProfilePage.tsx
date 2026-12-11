@@ -186,7 +186,7 @@ export const ProfilePage: React.FC = () => {
           <h2 className="text-xl font-semibold mb-4 text-gray-900">
             Column Statistics
           </h2>
-          <TableView data={profile.columns} columns={columns} scrollLabel="Scrollable column statistics" />
+          <TableView data={profile.columns} columns={columns} scrollLabel="Scrollable column statistics" stickyRowHeaders />
         </div>
 
         {/* Correlations */}
