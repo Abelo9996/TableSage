@@ -44,15 +44,17 @@ def test_health_check():
     assert response.json()["status"] == "healthy"
 
 
-def test_upload_csv(sample_csv):
+@pytest.mark.parametrize("filename", ["test.csv", "test.CSV", "test.CsV"])
+def test_upload_csv(sample_csv, filename):
     """Test CSV upload"""
     response = client.post(
         "/upload",
-        files={"file": ("test.csv", sample_csv, "text/csv")}
+        files={"file": (filename, sample_csv, "text/csv")}
     )
     assert response.status_code == 200
     data = response.json()
     assert "dataset_id" in data
+    assert data["filename"] == filename
     assert data["rows"] == 5
     assert data["columns"] == 5
 
