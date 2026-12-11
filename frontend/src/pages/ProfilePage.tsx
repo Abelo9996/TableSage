@@ -69,6 +69,14 @@ export const ProfilePage: React.FC = () => {
     ['Maximum', numeric?.max],
   ] as const;
 
+  const { min, q25, median, q75, max } = numeric ?? {};
+  const hasRange = min != null && max != null && max > min;
+  const position = (value: number) => {
+    if (!hasRange) return 50;
+    const scale = Math.max(Math.abs(min), Math.abs(max));
+    return 100 * (value / scale - min / scale) / (max / scale - min / scale);
+  };
+
   const columns = [
     { key: 'name', label: 'Column' },
     { key: 'dtype', label: 'Type' },
@@ -98,7 +106,7 @@ export const ProfilePage: React.FC = () => {
         </div>
 
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <SummaryCard
             title="Total Rows"
             value={profile.summary.total_rows.toLocaleString()}
@@ -121,14 +129,6 @@ export const ProfilePage: React.FC = () => {
           />
         </div>
 
-        {/* Column Statistics */}
-        <div className="card mb-8">
-          <h2 className="text-xl font-semibold mb-4 text-gray-900">
-            Column Statistics
-          </h2>
-          <TableView data={profile.columns} columns={columns} />
-        </div>
-
         {numeric && (
           <section className="card mb-8" aria-labelledby="numeric-heading">
             <h2 id="numeric-heading" className="text-xl font-semibold mb-4 text-gray-900">
@@ -146,6 +146,15 @@ export const ProfilePage: React.FC = () => {
             <p className="text-sm text-gray-600">
               {(numeric.count - numeric.missing).toLocaleString()} observed · {numeric.missing.toLocaleString()} missing
             </p>
+            {min != null && q25 != null && median != null && q75 != null && max != null && (
+              <div aria-hidden="true" className="relative mx-1 my-5 h-8">
+                {hasRange && <div className="absolute inset-x-0 top-1/2 border-t-2 border-slate-400" />}
+                <div className="absolute inset-y-1 rounded-sm border border-teal-700 bg-teal-200"
+                     style={{ left: position(q25) + '%', width: (position(q75) - position(q25)) + '%' }} />
+                <div className="absolute inset-y-0 w-1 -translate-x-1/2 bg-slate-900"
+                     style={{ left: position(median) + '%' }} />
+              </div>
+            )}
             {numeric.count > numeric.missing && (
               <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                 {quantiles.map(([label, value]) => (
@@ -158,6 +167,14 @@ export const ProfilePage: React.FC = () => {
             )}
           </section>
         )}
+
+        {/* Column Statistics */}
+        <div className="card mb-8">
+          <h2 className="text-xl font-semibold mb-4 text-gray-900">
+            Column Statistics
+          </h2>
+          <TableView data={profile.columns} columns={columns} />
+        </div>
 
         {/* Correlations */}
         {profile.correlations && profile.numeric_columns.length >= 2 && (
