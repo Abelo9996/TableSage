@@ -10,12 +10,14 @@ interface TableViewProps {
   data: any[];
   columns: Column[];
   className?: string;
+  scrollLabel?: string;
 }
 
 export const TableView: React.FC<TableViewProps> = ({
   data,
   columns,
   className = '',
+  scrollLabel,
 }) => {
   if (data.length === 0) {
     return (
@@ -26,7 +28,12 @@ export const TableView: React.FC<TableViewProps> = ({
   }
 
   return (
-    <div className={`overflow-x-auto ${className}`}>
+    <div
+      className={`overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600 ${className}`}
+      role={scrollLabel ? 'region' : undefined}
+      aria-label={scrollLabel}
+      tabIndex={scrollLabel ? 0 : undefined}
+    >
       <table className="min-w-full divide-y divide-gray-200">
         <thead className="bg-gray-50">
           <tr>
