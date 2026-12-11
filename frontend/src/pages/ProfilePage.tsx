@@ -188,8 +188,12 @@ export const ProfilePage: React.FC = () => {
                 ? `Showing the first ${correlationColumns.length} of ${profile.numeric_columns.length} numeric columns`
                 : `Showing correlations for ${correlationColumns.length} numeric columns`}
             </p>
+            <p id="correlation-scroll-help" className="sr-only">
+              Use Left and Right Arrow to scroll a wide matrix when this region has focus.
+            </p>
             <div className="overflow-x-auto rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
-                 role="region" aria-label="Scrollable correlation table" tabIndex={0}>
+                 role="region" aria-label="Scrollable correlation table"
+                 aria-describedby="correlation-scroll-help" tabIndex={0}>
               <table className="min-w-full text-sm" aria-labelledby="correlation-heading">
                 <thead>
                   <tr>
