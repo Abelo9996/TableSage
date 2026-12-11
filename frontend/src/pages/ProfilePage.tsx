@@ -61,6 +61,7 @@ export const ProfilePage: React.FC = () => {
     ? selectedColumn
     : profile.numeric_columns[0];
   const numeric = profile.columns.find(column => column.name === numericName);
+  const correlationColumns = profile.numeric_columns.slice(0, 8);
   const quantiles = [
     ['Minimum', numeric?.min],
     ['25th percentile', numeric?.q25],
@@ -178,30 +179,33 @@ export const ProfilePage: React.FC = () => {
 
         {/* Correlations */}
         {profile.correlations && profile.numeric_columns.length >= 2 && (
-          <div className="card">
-            <h2 className="text-xl font-semibold mb-4 text-gray-900">
+          <section className="card" aria-labelledby="correlation-heading">
+            <h2 id="correlation-heading" className="text-xl font-semibold mb-4 text-gray-900">
               Correlation Matrix
             </h2>
             <p className="text-sm text-gray-600 mb-4">
-              Showing correlations for {profile.numeric_columns.length} numeric columns
+              {correlationColumns.length < profile.numeric_columns.length
+                ? `Showing the first ${correlationColumns.length} of ${profile.numeric_columns.length} numeric columns`
+                : `Showing correlations for ${correlationColumns.length} numeric columns`}
             </p>
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-sm">
+            <div className="overflow-x-auto rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+                 role="region" aria-label="Scrollable correlation table" tabIndex={0}>
+              <table className="min-w-full text-sm" aria-labelledby="correlation-heading">
                 <thead>
                   <tr>
                     <th className="p-2 border"></th>
-                    {profile.numeric_columns.slice(0, 8).map((col) => (
-                      <th key={col} className="p-2 border font-medium">
+                    {correlationColumns.map((col) => (
+                      <th key={col} scope="col" className="p-2 border font-medium">
                         {col}
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {profile.numeric_columns.slice(0, 8).map((row) => (
+                  {correlationColumns.map((row) => (
                     <tr key={row}>
-                      <td className="p-2 border font-medium">{row}</td>
-                      {profile.numeric_columns.slice(0, 8).map((col) => {
+                      <th scope="row" className="p-2 border font-medium text-left">{row}</th>
+                      {correlationColumns.map((col) => {
                         const value = profile.correlations![row][col];
                         const magnitude = value === null ? 0 : Math.abs(value);
                         const bgColor =
@@ -221,7 +225,7 @@ export const ProfilePage: React.FC = () => {
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
         )}
       </div>
     </div>
